@@ -1,17 +1,11 @@
 import { Leaderboard } from '@/components/Leaderboard';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { useQuery } from '@tanstack/react-query';
 
 export default function LeaderboardPage() {
-  const mockEntries = [
-    { id: '1', name: 'Sarah Johnson', score: 950, rank: 1 },
-    { id: '2', name: 'Mike Chen', score: 920, rank: 2 },
-    { id: '3', name: 'Alex Rivera', score: 890, rank: 3 },
-    { id: '4', name: 'You', score: 850, rank: 4, isCurrentUser: true },
-    { id: '5', name: 'Emma Wilson', score: 820, rank: 5 },
-    { id: '6', name: 'James Lee', score: 800, rank: 6 },
-    { id: '7', name: 'Lisa Park', score: 780, rank: 7 },
-    { id: '8', name: 'Tom Brown', score: 760, rank: 8 },
-  ];
+  const { data: entries = [], isLoading } = useQuery({
+    queryKey: ['/api/leaderboard'],
+  });
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -23,7 +17,16 @@ export default function LeaderboardPage() {
       </header>
       
       <main className="p-6">
-        <Leaderboard entries={mockEntries} />
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="text-center space-y-4">
+              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <p className="text-muted-foreground">Loading leaderboard...</p>
+            </div>
+          </div>
+        ) : (
+          <Leaderboard entries={entries} />
+        )}
       </main>
     </div>
   );
