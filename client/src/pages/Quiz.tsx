@@ -82,7 +82,7 @@ export default function Quiz() {
       <header className="flex items-center justify-between p-4 border-b border-border">
         <div>
           <h1 className="text-xl font-display font-semibold text-foreground">
-            Daily Quiz
+            QuizStreak
           </h1>
           <p className="text-sm text-muted-foreground">
             Question {currentQuizIndex + 1} of {quizzes.length}

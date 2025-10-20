@@ -19,7 +19,7 @@ export default function Home() {
     <div className="min-h-screen bg-background pb-20">
       <header className="flex items-center justify-between p-4 border-b border-border">
         <h1 className="text-xl font-display font-semibold text-foreground">
-          Daily Quiz
+          QuizStreak
         </h1>
         <ThemeToggle />
       </header>

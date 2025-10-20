@@ -11,10 +11,10 @@ export default function Landing() {
         
         <div className="space-y-4">
           <h1 className="text-5xl font-display font-semibold text-foreground">
-            Daily Quiz
+            QuizStreak
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Challenge yourself with daily quizzes, track your streaks, and compete with others!
+            Master something new every day. Build your streak, earn your glory.
           </p>
         </div>
 
